@@ -1,0 +1,13 @@
+ROADMAP
+
+Planned work, in no particular order:
+
+- Additional metadata providers: IMDb, TVmaze, TheTVDB, and OMDb.
+
+- One-off titles and specials: Renaming support (see "One-off films and specials").
+
+- Theatrical shorts:
+  - Recognize "Series - Year - Title" and "Character - Year - Title" filename
+    patterns, so the short's own name is used as the title instead of the
+    series or character name.
+  - Recognize compilation files that contain several shorts.
