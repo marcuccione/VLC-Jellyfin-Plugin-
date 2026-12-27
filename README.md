@@ -2,9 +2,9 @@
 
 A single-file VLC Lua extension that fetches metadata from [TMDB](https://www.themoviedb.org/) and renames the video you are currently playing into a filename format [Jellyfin](https://jellyfin.org/) recognizes.
 
-It is meant for the situation where a folder of rips and downloads has the right content but unhelpful names, and renaming each file by hand to match a Jellyfin library is tedious.
+It exists because the alternatives were subscription-based, abandoned, or both. It is free, has no account, no telemetry, and no server — the whole plugin is one Lua file (version 4.0) that talks to TMDB and renames a file on your disk.
 
-The whole plugin is one Lua file (version 4.0). Its `descriptor()` credits `ChatGPT` as author — read the code before pointing it at a library you care about, and try it on copies first.
+Its `descriptor()` credits `ChatGPT` as author — read the code before pointing it at a library you care about, and try it on copies first.
 
 ---
 
@@ -108,6 +108,46 @@ Movie Title (2017).mkv
 
 Jellyfin matches these patterns, so the plugin sticks to them rather than offering alternatives.
 
+### One-off films and specials
+
+Standalone films and one-off specials (holiday specials, short films, book adaptations) are best treated as **movies**:
+
+```
+A Charlie Brown Christmas (1965).mkv
+A Snowy Day (2016).mkv
+```
+
+Movie mode handles these today.
+
+If you keep them under a series instead, Jellyfin expects them in a `Season 00` folder with `S00E` numbers matching your metadata provider. Where the provider has no entry for a special, Jellyfin recommends a plain descriptive filename in `Season 00` rather than an invented number, since a made-up number pulls the wrong metadata.
+
+Note that the plugin renames in place and never moves a file, so the video must already be in the correct folder for either approach to work.
+
+### Theatrical shorts
+
+Golden Age theatrical shorts — Looney Tunes, Merrie Melodies, Tom & Jerry, Disney's Silly Symphonies and Mickey Mouse shorts, Woody Woodpecker, and similar — were released as short films before a feature, and the metadata providers catalogue them as **movies**, not episodes. Adding them as TV episodes is where most of the mismatches people report come from.
+
+Keep them in a separate Jellyfin library set to the **Movies** type, and name the files like movies:
+
+```
+Knighty Knight Bugs (1958).mp4
+Steamboat Willie (1928).mkv
+Duck Amuck (1953).mkv
+```
+
+Group them by studio or character afterwards with Jellyfin **Collections** (Looney Tunes, Disney shorts, and so on).
+
+The plugin's movie mode produces exactly this. The catch is what it does with a file named the way such collections usually are:
+
+| Filename | What auto-fill produces | Correct |
+| --- | --- | --- |
+| `Bugs Bunny - 1958 - Knighty Knight Bugs.mkv` | Title `Bugs Bunny`, year `1958` | Title `Knighty Knight Bugs`, year `1958` |
+| `Looney Tunes - Porky in Wackyland (1938).mkv` | Title `Looney Tunes`, year `1938` | Title `Porky in Wackyland`, year `1938` |
+
+It can't tell a character or series name from a film title, so the part before the year becomes the title. **The year survives — overwrite the title field with the short's real name and press Search TMDB.** Don't trust the preview until the title is right.
+
+Files containing several shorts in one video are not detected as compilations (the multi-episode check only looks for `S01E01`-style markers), so leave those alone or split them first.
+
 ## Settings
 
 Settings live in `jellyfin_renamer.conf` in VLC's user data folder (`vlc.config.userdatadir()`), as three plain-text lines:
@@ -118,15 +158,30 @@ Settings live in `jellyfin_renamer.conf` in VLC's user data folder (`vlc.config.
 
 On Linux and macOS — not Windows — the file is set to `chmod 600`. **On all platforms the key is stored in plain text**, so keep that in mind on a shared machine. Use **Forget key** to remove it.
 
+## Attribution and third-party data
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. The TMDB logo and the notice above belong to TMDB and are subject to the [TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use). Metadata fetched through the plugin stays TMDB's — the plugin's license covers the plugin's code, not the data it retrieves.
+
+If additional providers are added, each one's own terms and attribution requirements apply alongside the plugin's license.
+
+## Roadmap
+
+Planned work, in no particular order:
+
+- Additional metadata providers: IMDb, TVmaze, TheTVDB, and OMDb.
+- Renaming one-off titles and specials (see [One-off films and specials](#one-off-films-and-specials)).
+- Handling theatrical shorts: recognizing `Series - Year - Title` and `Character - Year - Title` filename patterns, so the short's own name is used as the title instead of the series or character name, and recognizing compilation files that contain several shorts.
+
 ## Limitations
 
 - **One file at a time.** No batch mode; it works on whatever VLC is playing.
 - **Local files only**, and only the listed video extensions.
-- **Multi-episode files are not renamed.** If the name looks like `S01E01E02` or `S01E01-02`, the plugin detects it, skips the automatic search, and tells you to rename that one by hand rather than guess.
+- **Multi-episode files are not renamed.** If the name looks like `S01E01E02` or `S01E01-02`, the plugin detects it, skips the automatic search, and tells you to rename that one by hand rather than guess. Compilation files with several works in one video are not detected at all.
 - **No episode marker, no episode numbers.** The plugin says so after reading the file and you type them in.
 - **The folder is never changed** and no subfolders are created, so a file in the wrong place stays in the wrong place.
+- **A leading series or character name in a filename is treated as the title.** For shorts and cartoons named `Bugs Bunny - 1958 - Knighty Knight Bugs.mkv`, auto-fill yields the wrong title. Fix it in the field and search again. See [Theatrical shorts](#theatrical-shorts).
 - **No undo.** The rename is a plain file move. The old name only exists in the preview — copy it if you might want it back.
-- **TMDB only.** No TVDB, IMDb, or local NFO reading.
+- **TMDB only.** No TVDB, IMDb, or local NFO reading yet (see [Roadmap](#roadmap)).
 - **Matching depends on TMDB.** If two shows share a name, check the year in the match list.
 - **On Windows, renaming stops playback** of the file being renamed, because the file is locked while VLC plays it.
 - **Case-only renames on Windows** are allowed to target an existing name, since the filesystem is case-insensitive.
@@ -181,6 +236,8 @@ The top line of the dialog carries status and error text; the preview carries th
 | --- | --- |
 | `.lua` | The entire plugin: one Lua file, `descriptor()` version 4.0, title *Show Metadata + Jellyfin Renamer*. |
 | `README.md` | This file. |
+| `LICENSE` | GNU General Public License v3.0 or later. |
+| `COPYING` | Optional: the same license text under its traditional name, if you prefer that convention. |
 
 There is no build step and nothing to install beyond the [Requirements](#requirements).
 
@@ -190,12 +247,31 @@ Issues and pull requests are welcome. Testing a change means dropping the edited
 
 Useful things if you are reading the code: nothing at file level may call a Lua standard library, because VLC scans extensions before loading them — so platform detection happens inside `activate()` from `package.config`. Requests go through `curl` rather than an HTTP library, since VLC's Lua sandbox does not provide one, and `io.popen` is used because `vlc.io` has no equivalent. `vlc.keep_alive()` is called before each request so VLC doesn't report a hung extension during a slow lookup. `vlc.io.open` is used for existence checks because it handles UTF-8 paths where `io.open` does not.
 
+By contributing, you agree your changes are licensed under the same license as the rest of the project.
+
 ## Disclaimer
 
-This plugin renames files on your disk. It is provided as-is, with no warranty, and the author is not responsible for files that end up with the wrong name. Test on a copy first, and don't point it at a library you can't restore from a backup. It was written with AI assistance — the plugin's own `descriptor()` credits `ChatGPT` as author — so read the code before relying on it.
+This plugin renames files on your disk. It is provided as-is, with no warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the author or contributors be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the plugin or the use or other dealings in the plugin. This includes, without limitation, loss of data, misnamed files, and files moved to unexpected paths.
+
+Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for certain kinds of harm, so parts of the above may not apply to you. Nothing here limits liability that cannot be limited by law.
+
+Test on a copy first, and don't point it at a library you can't restore from a backup. The plugin was written with AI assistance — its own `descriptor()` credits `ChatGPT` as author — so read the code before relying on it.
 
 The naming rules follow Jellyfin's documented conventions, but Jellyfin's matching behaviour can change between versions.
 
 ## License
 
-No license file is included in the repository as of writing. Until one is added, the code is under default copyright, meaning others have no explicit right to reuse it. If you intend others to use it, add a `LICENSE` file (MIT and GPL-2.0-or-later are common choices for VLC plugins) and link to it here.
+This project is licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later). The full text should be in [LICENSE](LICENSE) in this repository; if it isn't there yet, the canonical text is at <https://www.gnu.org/licenses/gpl-3.0.txt>.
+
+What that means in plain terms:
+
+- **You can use it for anything, including commercially, for free.**
+- **If you distribute it — modified or not — your version must stay under GPL-3.0-or-later**, with its source available. A closed-source fork is not permitted.
+- **If you fork it, the fork carries the same license.** Nobody can take this code and relicense it as proprietary.
+- **There is no warranty.** See [Disclaimer](#disclaimer).
+
+One honest caveat: the GPL does not forbid anyone from charging money for copies. What it does do is require that anyone who gets a copy can also get the source and pass it on for free — which is why a GPL project can't practically be turned into a paid closed product.
+
+A second caveat, about who is licensing what: much of this code was generated by AI models, and under current US practice purely AI-generated material is not protected by copyright, so the plugin's author may hold no copyright in the bulk of the Lua file. What a person does hold is the parts they actually wrote or chose — the README, the roadmap, the design decisions, and later human edits. The license is applied to the project as a whole as a statement of intent and a community norm, and it is on that basis that forks are expected to honour it. If you make real changes, do add yourself to the copyright line; those changes are yours to license.
+
+This is not legal advice. If the licensing matters to you commercially, have a lawyer read it.
