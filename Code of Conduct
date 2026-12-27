@@ -1,0 +1,62 @@
+# Code of Conduct
+
+## Our standards
+
+This project is maintained by one person, in their own time, for free. The goal is to make a useful tool and keep working on it without the project becoming a drain on anyone's patience.
+
+**Expected behaviour**
+
+- Talk about the code, the issue, or the behaviour — not the person on the other end.
+- Assume good faith. Most disagreements here are about a filename that parsed wrong or a Jellyfin naming rule that isn't obvious.
+- Be precise. Give the filename, the OS, the VLC version, and what happened instead of what you expected.
+- Accept that "no", "not now", and "that's out of scope" are complete answers. A feature request being declined is not a judgement of you.
+- Say when a contribution was written with AI assistance, and don't submit code you haven't run yourself.
+- Credit other people's work when you build on it.
+
+**Not tolerated**
+
+- Insults, harassment, slurs, or threats — toward any contributor, or about any group of people.
+- Personal attacks in issues, pull requests, reviews, or commit messages. Critique the change, not the author.
+- Publishing someone's private information — address, employer, email, real name, chat logs — without their consent.
+- Sustained disruption: re-opening closed issues to argue, thread-jacking, spamming the tracker, or pushing a change after it has been declined.
+- Sexualised imagery or language, and unwelcome sexual attention.
+- Political, religious, or off-topic fights. Take them elsewhere; they will be closed.
+- "Help me bypass a paywall, DRM, or a subscription" requests. This project renames files you already have.
+
+## Scope
+
+This applies wherever the project is discussed: issues, pull requests, code review, commit messages, releases, discussions, wikis, and any other space associated with the project, including private messages sent because of it.
+
+It applies to the maintainer as well as to contributors. If the maintainer breaks these standards, the same standards apply to them.
+
+## Reporting
+
+If someone breaks this code of conduct, report it:
+
+- **Privately** — use the contact method on the maintainer's GitHub profile, or GitHub's abuse reporting form for content on GitHub.
+- **Not in the issue tracker** — public threads about behaviour tend to become the thing people complain about. Keep it private.
+
+Please include what happened, where, when, and any links or screenshots. Reports are kept confidential and are read only by the maintainer.
+
+Because this is a solo-maintained project, replies can be slow. Reports are read and acted on as promptly as possible.
+
+## Enforcement
+
+Responses are proportionate to the situation and at the maintainer's discretion:
+
+1. **Correction** — a private or public note explaining what was out of line, with a request to stop.
+2. **Warning** — a record of the issue and the consequence of continuing.
+3. **Temporary restriction** — no commenting on issues or pull requests for a set period.
+4. **Permanent ban** — from the repository, and from any space the maintainer moderates.
+
+Severe cases — threats, harassment, doxxing — can skip straight to a ban.
+
+Comments, commits, code, and other contributions that violate this code may be edited, removed, or reverted without notice. The maintainer's judgement on how a report is handled is final.
+
+## If a report is about the maintainer
+
+Then the maintainer cannot be the one handling it. Use GitHub's abuse reporting form so the report reaches someone else.
+
+## Attribution
+
+This is a project-specific code of conduct, adapted from the common patterns in the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
