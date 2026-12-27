@@ -171,7 +171,7 @@ Planned work, in no particular order:
 - Additional metadata providers: IMDb, TVmaze, TheTVDB, and OMDb.
 - Renaming one-off titles and specials (see [One-off films and specials](#one-off-films-and-specials)).
 - Handling theatrical shorts: recognizing `Series - Year - Title` and `Character - Year - Title` filename patterns, so the short's own name is used as the title instead of the series or character name, and recognizing compilation files that contain several shorts.
-- A Dockerized version, so renaming can run as a service against a library folder without VLC open — the reason the project is licensed under the AGPL (see [License](#license)).
+<!---- A Dockerized version, so renaming can run as a service against a library folder without VLC open — the reason the project is licensed under the AGPL (see [License](#license)).--->
 
 ## Limitations
 
