@@ -4,7 +4,7 @@ A single-file VLC Lua extension that fetches metadata from [TMDB](https://www.th
 
 It exists because the alternatives were subscription-based, abandoned, or both. It is free, has no account, no telemetry, and no server — the whole plugin is one Lua file (version 4.0) that talks to TMDB and renames a file on your disk.
 
-Its `descriptor()` credits `ChatGPT` as author — read the code before pointing it at a library you care about, and try it on copies first.
+Although the `descriptor()` credits `ChatGPT` as author, it was really more than one model that assisted me with my desired outcome. Therefore, I suggest reading the code before pointing it at a library you care about, and try it on copies first.
 
 ---
 
@@ -171,7 +171,10 @@ Planned work, in no particular order:
 - Additional metadata providers: IMDb, TVmaze, TheTVDB, and OMDb.
 - Renaming one-off titles and specials (see [One-off films and specials](#one-off-films-and-specials)).
 - Handling theatrical shorts: recognizing `Series - Year - Title` and `Character - Year - Title` filename patterns, so the short's own name is used as the title instead of the series or character name, and recognizing compilation files that contain several shorts.
-<!---- A Dockerized version, so renaming can run as a service against a library folder without VLC open — the reason the project is licensed under the AGPL (see [License](#license)).--->
+
+<!--
+- A Dockerized version, so renaming can run as a service against a library folder without VLC open — the reason the project is licensed under the AGPL (see [License](#license)).
+-->
 
 ## Limitations
 
@@ -239,6 +242,7 @@ The top line of the dialog carries status and error text; the preview carries th
 | `README.md` | This file. |
 | `LICENSE` | GNU Affero General Public License v3.0 or later. |
 | `COPYING` | Optional: the same license text under its traditional name, if you prefer that convention. |
+| `CODE_OF_CONDUCT.md` | How people are expected to behave here, and how to report a problem. |
 
 There is no build step and nothing to install beyond the [Requirements](#requirements).
 
@@ -249,6 +253,23 @@ Issues and pull requests are welcome. Testing a change means dropping the edited
 Useful things if you are reading the code: nothing at file level may call a Lua standard library, because VLC scans extensions before loading them — so platform detection happens inside `activate()` from `package.config`. Requests go through `curl` rather than an HTTP library, since VLC's Lua sandbox does not provide one, and `io.popen` is used because `vlc.io` has no equivalent. `vlc.keep_alive()` is called before each request so VLC doesn't report a hung extension during a slow lookup. `vlc.io.open` is used for existence checks because it handles UTF-8 paths where `io.open` does not.
 
 By contributing, you agree your changes are licensed under the same license as the rest of the project.
+
+Please read the [Code of Conduct](#code-of-conduct) before opening an issue or pull request. If a contribution was written with AI assistance, say so, and make sure you have run it yourself.
+
+## Code of Conduct
+
+This project has a [Code of Conduct](CODE_OF_CONDUCT.md). The short version:
+
+- **Talk about the code, not the person.** Critique the change, the filename that parsed wrong, or the naming rule — never the contributor.
+- **No harassment, slurs, threats, or doxxing**, in issues, pull requests, reviews, commit messages, or anywhere else the project is discussed.
+- **No political or off-topic fights** in the tracker. They will be closed.
+- **Assume good faith and be patient.** This is maintained by one person, for free, in their own time. "No", "not now", and "out of scope" are complete answers.
+- **Say when a contribution used AI assistance**, and don't submit code you haven't run.
+- **Report problems privately**, not in a public thread. Enforcement runs from a correction through warnings and temporary restrictions to a permanent ban, at the maintainer's discretion. Severe cases — threats, harassment, doxxing — can skip straight to a ban.
+
+The standards apply to the maintainer too. If a report is about the maintainer, use GitHub's abuse reporting form so it reaches someone else.
+
+The full text is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Disclaimer
 
