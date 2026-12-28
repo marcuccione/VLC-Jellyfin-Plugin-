@@ -12,7 +12,7 @@ function descriptor()
     return {
         title = "Show Metadata + Jellyfin Renamer",
         version = "4.0",
-        author = "ChatGPT",
+        --author = "ChatGPT",
         shortdesc = "Fetch metadata and rename TV episodes or movies for Jellyfin",
         description = "Fetch TMDB metadata and rename the current file for Jellyfin.",
         capabilities = { "input-listener" }
